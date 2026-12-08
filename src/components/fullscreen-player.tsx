@@ -40,25 +40,150 @@ import { MarqueeText } from "./marquee-text";
 
 interface LyricLineItemProps {
   time: number;
+  duration: number;
   text: string;
   isActive: boolean;
   isPast: boolean;
+  isPlaying: boolean;
+  progress: number;
   accentColor: string;
   onSeek: (time: number) => void;
 }
 
+type LyricToken =
+  | { kind: "space"; text: string }
+  | { kind: "word"; text: string; start: number; len: number };
+
+function tokenizeLyricLine(text: string): LyricToken[] {
+  const parts = text.split(/(\s+)/);
+  const wordWeights: number[] = [];
+
+  for (const part of parts) {
+    if (part && !/^\s+$/.test(part)) {
+      wordWeights.push(part.length + 1.0);
+    }
+  }
+
+  const totalWeight = wordWeights.reduce((sum, w) => sum + w, 0) || 1;
+  const tokens: LyricToken[] = [];
+  let cursor = 0;
+  let wordIdx = 0;
+
+  for (const part of parts) {
+    if (!part) continue;
+    if (/^\s+$/.test(part)) {
+      tokens.push({ kind: "space", text: part });
+    } else {
+      const weight = wordWeights[wordIdx++];
+      const start = cursor / totalWeight;
+      const len = Math.max(0.01, weight / totalWeight);
+      tokens.push({ kind: "word", text: part, start, len });
+      cursor += weight;
+    }
+  }
+
+  return tokens;
+}
+
 const LyricLineItem = memo(
   forwardRef<HTMLParagraphElement, LyricLineItemProps>(function LyricLineItem(
-    { time, text, isActive, isPast, accentColor, onSeek },
+    { time, duration, text, isActive, isPast, isPlaying, progress, accentColor, onSeek },
     ref
   ) {
+    const localRef = useRef<HTMLParagraphElement | null>(null);
+    const syncRef = useRef({ progress, timestamp: 0 });
+    const lastProgressRef = useRef(progress);
+
+    const setRefs = useCallback(
+      (node: HTMLParagraphElement | null) => {
+        localRef.current = node;
+        if (typeof ref === "function") {
+          ref(node);
+        } else if (ref) {
+          ref.current = node;
+        }
+      },
+      [ref]
+    );
+
+    const tokens = useMemo(() => tokenizeLyricLine(text), [text]);
+
+    // Sync local high-precision clock with playback progress without backward micro-jitters
+    useEffect(() => {
+      const now = performance.now();
+      const prevSync = syncRef.current;
+
+      if (!isActive || !isPlaying || prevSync.timestamp === 0) {
+        syncRef.current = { progress, timestamp: now };
+      } else {
+        const estimated = prevSync.progress + (now - prevSync.timestamp) / 1000;
+        const delta = progress - estimated;
+        if (Math.abs(delta) > 0.35 || Math.abs(progress - lastProgressRef.current) > 0.6) {
+          syncRef.current = { progress, timestamp: now };
+        } else {
+          // Soft phase-lock while keeping monotonic progress during smooth playback
+          const blended = Math.max(estimated, estimated + delta * 0.25);
+          syncRef.current = { progress: blended, timestamp: now };
+        }
+      }
+      lastProgressRef.current = progress;
+
+      if (isActive && localRef.current) {
+        const safeDuration = Math.max(0.2, duration);
+        const p = Math.min(1, Math.max(0, (syncRef.current.progress - time) / safeDuration));
+        localRef.current.style.setProperty("--line-p", p.toFixed(4));
+      }
+    }, [progress, isActive, isPlaying, time, duration]);
+
+    // Drive 60/120fps Apple Music style left-to-right sweep across the active line
+    useEffect(() => {
+      const el = localRef.current;
+      if (!el) return;
+
+      if (!isActive) {
+        el.style.removeProperty("--line-p");
+        return;
+      }
+
+      const safeDuration = Math.max(0.2, duration);
+      let rafId = 0;
+      let lastVal = "";
+
+      const updateOnce = () => {
+        const now = performance.now();
+        const liveProgress = isPlaying
+          ? syncRef.current.progress + (now - syncRef.current.timestamp) / 1000
+          : syncRef.current.progress;
+        const p = Math.min(1, Math.max(0, (liveProgress - time) / safeDuration));
+        const val = p.toFixed(4);
+        if (val !== lastVal) {
+          lastVal = val;
+          el.style.setProperty("--line-p", val);
+        }
+      };
+
+      updateOnce();
+
+      if (!isPlaying) return;
+
+      const tick = () => {
+        updateOnce();
+        rafId = requestAnimationFrame(tick);
+      };
+      rafId = requestAnimationFrame(tick);
+
+      return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+      };
+    }, [isActive, isPlaying, time, duration]);
+
     if (!text) {
       return <div className="h-6" />;
     }
 
     return (
       <p
-        ref={ref}
+        ref={setRefs}
         onClick={() => onSeek(time)}
         className="cursor-pointer select-none transition-all duration-500 ease-[cubic-bezier(0.2,0,0,1)] py-2.5 text-left active:scale-95 will-change-transform"
         style={{
@@ -75,23 +200,68 @@ const LyricLineItem = memo(
             ? "scale(1.03) translateX(4px)"
             : "scale(1) translateX(0px)",
           transformOrigin: "left center",
-          textShadow: isActive
-            ? `0 0 35px ${accentColor || "#3b82f6"}bb, 0 0 70px ${accentColor || "#3b82f6"
-            }44`
-            : "none",
-          filter: isActive ? "none" : isPast ? "blur(0.3px)" : "none",
+          textShadow: "none",
+          filter: isActive
+            ? `drop-shadow(0 0 24px ${accentColor || "#3b82f6"}88)`
+            : isPast
+              ? "blur(0.3px)"
+              : "none",
         }}
       >
-        {text}
+        {tokens.map((token, idx) => {
+          if (token.kind === "space") {
+            return token.text;
+          }
+
+          if (!isActive) {
+            return (
+              <span key={idx} className="inline-block px-[0.04em] -mx-[0.04em]">
+                {token.text}
+              </span>
+            );
+          }
+
+          const startStr = token.start.toFixed(5);
+          const lenStr = token.len.toFixed(5);
+
+          return (
+            <span
+              key={idx}
+              className="inline-block px-[0.04em] -mx-[0.04em]"
+              style={{
+                backgroundImage: `linear-gradient(90deg, #ffffff calc((var(--line-p, 0) - ${startStr}) / ${lenStr} * 128% - 28%), rgba(255, 255, 255, 0.36) calc((var(--line-p, 0) - ${startStr}) / ${lenStr} * 128%))`,
+                WebkitBackgroundClip: "text",
+                backgroundClip: "text",
+                color: "transparent",
+              }}
+            >
+              {token.text}
+            </span>
+          );
+        })}
       </p>
     );
   }),
   (prev, next) => {
+    if (!prev.isActive && !next.isActive) {
+      return (
+        prev.isPast === next.isPast &&
+        prev.text === next.text &&
+        prev.time === next.time &&
+        prev.duration === next.duration &&
+        prev.accentColor === next.accentColor &&
+        prev.onSeek === next.onSeek
+      );
+    }
+
     return (
       prev.isActive === next.isActive &&
       prev.isPast === next.isPast &&
+      prev.isPlaying === next.isPlaying &&
+      prev.progress === next.progress &&
       prev.text === next.text &&
       prev.time === next.time &&
+      prev.duration === next.duration &&
       prev.accentColor === next.accentColor &&
       prev.onSeek === next.onSeek
     );
@@ -716,15 +886,29 @@ export function FullscreenPlayer({
                       {lyricsState.lines.map((line, i) => {
                         const isActive = i === activeIndex;
                         const isPast = i < activeIndex;
+                        const nextLineTime = lyricsState.lines[i + 1]?.time;
+                        const rawGap =
+                          nextLineTime !== undefined
+                            ? Math.max(0.4, nextLineTime - line.time)
+                            : trackTotal > line.time
+                              ? Math.max(0.8, trackTotal - line.time)
+                              : 5;
+                        const lineDuration =
+                          nextLineTime !== undefined && rawGap <= 9
+                            ? rawGap * 0.94
+                            : Math.min(rawGap * 0.85, Math.max(3.0, line.text.length * 0.095));
 
                         return (
                           <LyricLineItem
                             key={`${i}-${line.time}`}
                             ref={isActive ? activeLyricRef : null}
                             time={line.time}
+                            duration={lineDuration}
                             text={line.text}
                             isActive={isActive}
                             isPast={isPast}
+                            isPlaying={isPlaying}
+                            progress={progress}
                             accentColor={colors.palette.primary || "#3b82f6"}
                             onSeek={handleSeekLyric}
                           />
