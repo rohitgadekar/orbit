@@ -32,6 +32,17 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+VelarIOS/Config/Secrets.xcconfig
+VelarIOS/Velar.xcodeproj/xcuserdata/
+VelarIOS/build/
+VelarMac/Config/Secrets.xcconfig
+VelarMac/VelarMac.xcodeproj/xcuserdata/
+VelarMac/build/
+VelarAndroid/secrets.properties
+VelarAndroid/local.properties
+VelarAndroid/.gradle/
+VelarAndroid/build/
+VelarAndroid/app/build/
 
 # vercel
 .vercel

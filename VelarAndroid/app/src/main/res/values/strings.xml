@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Velar</string>
+    <string name="widget_name">Velar Now Playing</string>
+    <string name="widget_description">Live playback controls, track info, and curated mixes right on your Home screen.</string>
+</resources>

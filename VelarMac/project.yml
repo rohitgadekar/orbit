@@ -1,0 +1,58 @@
+name: VelarMac
+options:
+  bundleIdPrefix: com.velar
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  createIntermediateGroups: true
+
+configFiles:
+  Debug: Config/Secrets.xcconfig
+  Release: Config/Secrets.xcconfig
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    MACOSX_DEPLOYMENT_TARGET: "14.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    DEVELOPMENT_TEAM: "2R3C34HV7Q"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+targets:
+  VelarMac:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: VelarMacApp
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velar.music.mac
+        PRODUCT_NAME: Velar
+        INFOPLIST_FILE: VelarMacApp/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VelarMacApp/VelarMac.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    dependencies:
+      - target: VelarMacWidgetExtension
+        embed: true
+
+  VelarMacWidgetExtension:
+    type: app-extension
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: VelarMacWidgetExtension
+      - path: Shared
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.velar.music.mac.widget
+        INFOPLIST_FILE: VelarMacWidgetExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VelarMacWidgetExtension/VelarMacWidgetExtension.entitlements
+        SKIP_INSTALL: YES
+    dependencies:
+      - sdk: WidgetKit.framework
+      - sdk: SwiftUI.framework
+      - sdk: AppIntents.framework

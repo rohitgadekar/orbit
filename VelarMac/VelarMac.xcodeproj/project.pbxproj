@@ -1,0 +1,695 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		101E0DF68A514A2AC2CBFD98 /* MenuBarPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27D6B798CA910B49FAF2E887 /* MenuBarPlayerView.swift */; };
+		1F44C3B3592BCF2F74B21601 /* AuthService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6FBD1FD7969B0D41E6D9EDD9 /* AuthService.swift */; };
+		1F92FB0428B34865F856F4CE /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C33C57A67E15F2B8B20572D5 /* RootView.swift */; };
+		2338A88F3CCFD85DCB48094F /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304BECC4E1F92B8B314F1A13 /* Models.swift */; };
+		235C878BB370653D3CC0AAFE /* WidgetSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BA994557602051E47847BD /* WidgetSharedStore.swift */; };
+		3E3BD9E7DEDEE82A71671EE8 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = D97D05A942212AEDE830178D /* SwiftUI.framework */; };
+		4DC38EDBC45BAD785894A296 /* SongRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7153D72BC7854A11DC8F933D /* SongRowView.swift */; };
+		51D83D4038220BC2FDA51E98 /* PlaylistsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E44F48E0E8DB90B6C76801F /* PlaylistsView.swift */; };
+		58372784A0EDF68196984990 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 63AAA86AD2CDF468053D2D63 /* AppIntents.framework */; };
+		632EE7B6BC31A4A5F420D1AC /* NowPlayingOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD784BF08EAB32796846705B /* NowPlayingOverlayView.swift */; };
+		6AFA9039317C9554B323954C /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3190D255C6E93BDC104285A4 /* KeychainStore.swift */; };
+		6F010A9767B7E6C84ECB521A /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 304BECC4E1F92B8B314F1A13 /* Models.swift */; };
+		7F0E35877834C027527A8372 /* WidgetPlaybackIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D967EF7BBE3E9DAC012DDA92 /* WidgetPlaybackIntents.swift */; };
+		88886B77C746FFD2310F6B05 /* VelarMacNowPlayingWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53C00200D92E20E0585620F3 /* VelarMacNowPlayingWidget.swift */; };
+		8E9CD03894D2053CAFDA6138 /* VelarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8338F3A705AA605DF7F10671 /* VelarTheme.swift */; };
+		91541AFFC8BE30B9E1CBAF22 /* VelarTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8338F3A705AA605DF7F10671 /* VelarTheme.swift */; };
+		9B652D26D69CFB385692D737 /* VelarMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D6C5629B2E32A6413B49403 /* VelarMacApp.swift */; };
+		A5227CA9935FDE3900A53B48 /* WidgetPlaybackIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D967EF7BBE3E9DAC012DDA92 /* WidgetPlaybackIntents.swift */; };
+		A62EB0CFD1EDD116014FAA48 /* LyricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74688125F79633772AC39A82 /* LyricsService.swift */; };
+		A985E0A46B08FED7CB8444AD /* ArtworkColorExtractor.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8FD4461CA373EC32E8FF306 /* ArtworkColorExtractor.swift */; };
+		B369074062DDE8673B1CAF69 /* AuthView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB4DEFC7F7D617F2EDAB0762 /* AuthView.swift */; };
+		B70FB324BFB18CDC6383F696 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D003AF896A4D43F66517F741 /* HomeView.swift */; };
+		B79ED67E056FEC2F6314F5F4 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB9E2A2AD973F1F16C15DFC /* LibraryView.swift */; };
+		B8FBC344A456171F4468CE6B /* OfflineManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D993271BB0FB8ECFF3B22002 /* OfflineManager.swift */; };
+		BA6EF65A12461157CAA5F059 /* WidgetSharedStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5BA994557602051E47847BD /* WidgetSharedStore.swift */; };
+		C1C19DBF6E4B6E13994B0640 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 68755591101A16254664E5F9 /* WidgetKit.framework */; };
+		C1C41E17B2E3E253D6AB31A9 /* VelarMacWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 072BE6C0D0203A9AC7ED1DF0 /* VelarMacWidgetBundle.swift */; };
+		C31082A4F52158C59A28F53B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 63D6CCE0010844463D2B10BA /* Assets.xcassets */; };
+		C35DE3A9634FB09BDD2DDF0C /* AudioPlayerManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87D58638A23ECA88053C9424 /* AudioPlayerManager.swift */; };
+		CF06812C4C1D1B6CFC851B9A /* LovedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 638E53D2318929D6163C8BDA /* LovedView.swift */; };
+		D1F667F99ACA02F5D68D97C0 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 272938A95B71DD8D77FCB49D /* SettingsView.swift */; };
+		DE87BC3938D4A93DCF73DCBE /* CatalogService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D179F252EA8E7120BD2D782 /* CatalogService.swift */; };
+		DED7ACC5BBBA26979B5D4A49 /* CoverImageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E782FAF2BCFAEC2A5E6271C3 /* CoverImageView.swift */; };
+		E3ADC55BAFDC5BCA15E8DF4A /* VelarMacWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 419316F2D2F6B08E6EF4DB29 /* VelarMacWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		E4AC93B9EBAFB98FD93144E8 /* AppConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7E44FD7B426A80F607EA5B9 /* AppConfig.swift */; };
+		FF0727C7AF8356354CAF0ABB /* MacPlayerBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E8110707F395E8C7EA1743A3 /* MacPlayerBar.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		17729B2431FC4BF7AABEC794 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6FFDEED5248E8AD901F3E881 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 90D8F4AAF084DC3DFDE8BFFD;
+			remoteInfo = VelarMacWidgetExtension;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3A904980CCB60F3821FC8D49 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				E3ADC55BAFDC5BCA15E8DF4A /* VelarMacWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		072BE6C0D0203A9AC7ED1DF0 /* VelarMacWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelarMacWidgetBundle.swift; sourceTree = "<group>"; };
+		169E1C65F94DECCD5C2667AA /* Secrets.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.xcconfig; sourceTree = "<group>"; };
+		272938A95B71DD8D77FCB49D /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		27D6B798CA910B49FAF2E887 /* MenuBarPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPlayerView.swift; sourceTree = "<group>"; };
+		304BECC4E1F92B8B314F1A13 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		3190D255C6E93BDC104285A4 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		419316F2D2F6B08E6EF4DB29 /* VelarMacWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = VelarMacWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		53C00200D92E20E0585620F3 /* VelarMacNowPlayingWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelarMacNowPlayingWidget.swift; sourceTree = "<group>"; };
+		5FB9E2A2AD973F1F16C15DFC /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		638E53D2318929D6163C8BDA /* LovedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LovedView.swift; sourceTree = "<group>"; };
+		63AAA86AD2CDF468053D2D63 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		63D6CCE0010844463D2B10BA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		65FC8C6C5AC56F3777E9E16D /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		68755591101A16254664E5F9 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		6FBD1FD7969B0D41E6D9EDD9 /* AuthService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthService.swift; sourceTree = "<group>"; };
+		7153D72BC7854A11DC8F933D /* SongRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SongRowView.swift; sourceTree = "<group>"; };
+		74688125F79633772AC39A82 /* LyricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LyricsService.swift; sourceTree = "<group>"; };
+		74A681D32B9618C1949ECE75 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7D6C5629B2E32A6413B49403 /* VelarMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelarMacApp.swift; sourceTree = "<group>"; };
+		8338F3A705AA605DF7F10671 /* VelarTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VelarTheme.swift; sourceTree = "<group>"; };
+		87D58638A23ECA88053C9424 /* AudioPlayerManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerManager.swift; sourceTree = "<group>"; };
+		8D179F252EA8E7120BD2D782 /* CatalogService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CatalogService.swift; sourceTree = "<group>"; };
+		9E44F48E0E8DB90B6C76801F /* PlaylistsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlaylistsView.swift; sourceTree = "<group>"; };
+		A7E44FD7B426A80F607EA5B9 /* AppConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppConfig.swift; sourceTree = "<group>"; };
+		B5BA994557602051E47847BD /* WidgetSharedStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSharedStore.swift; sourceTree = "<group>"; };
+		B644DD63D4F4B6519F662EEF /* VelarMac.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VelarMac.entitlements; sourceTree = "<group>"; };
+		B8FD4461CA373EC32E8FF306 /* ArtworkColorExtractor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ArtworkColorExtractor.swift; sourceTree = "<group>"; };
+		BD784BF08EAB32796846705B /* NowPlayingOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingOverlayView.swift; sourceTree = "<group>"; };
+		C0D9B143161C787DB439AC03 /* Velar.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Velar.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C33C57A67E15F2B8B20572D5 /* RootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		D003AF896A4D43F66517F741 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		D967EF7BBE3E9DAC012DDA92 /* WidgetPlaybackIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPlaybackIntents.swift; sourceTree = "<group>"; };
+		D97D05A942212AEDE830178D /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		D993271BB0FB8ECFF3B22002 /* OfflineManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OfflineManager.swift; sourceTree = "<group>"; };
+		DEF5C64F3D0882827B57357A /* VelarMacWidgetExtension.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VelarMacWidgetExtension.entitlements; sourceTree = "<group>"; };
+		E782FAF2BCFAEC2A5E6271C3 /* CoverImageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoverImageView.swift; sourceTree = "<group>"; };
+		E8110707F395E8C7EA1743A3 /* MacPlayerBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPlayerBar.swift; sourceTree = "<group>"; };
+		EB4DEFC7F7D617F2EDAB0762 /* AuthView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		0C6B3405A9A803CC6A83371F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1C19DBF6E4B6E13994B0640 /* WidgetKit.framework in Frameworks */,
+				3E3BD9E7DEDEE82A71671EE8 /* SwiftUI.framework in Frameworks */,
+				58372784A0EDF68196984990 /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		16692773F98BFAE37478CCA6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				63AAA86AD2CDF468053D2D63 /* AppIntents.framework */,
+				D97D05A942212AEDE830178D /* SwiftUI.framework */,
+				68755591101A16254664E5F9 /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		26390CB0ED6656DB52857875 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				304BECC4E1F92B8B314F1A13 /* Models.swift */,
+				8338F3A705AA605DF7F10671 /* VelarTheme.swift */,
+				D967EF7BBE3E9DAC012DDA92 /* WidgetPlaybackIntents.swift */,
+				B5BA994557602051E47847BD /* WidgetSharedStore.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		31B25CC46364433B9CA52535 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				EB4DEFC7F7D617F2EDAB0762 /* AuthView.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		3AB585CBE961265322881C5E /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				E782FAF2BCFAEC2A5E6271C3 /* CoverImageView.swift */,
+				E8110707F395E8C7EA1743A3 /* MacPlayerBar.swift */,
+				27D6B798CA910B49FAF2E887 /* MenuBarPlayerView.swift */,
+				7153D72BC7854A11DC8F933D /* SongRowView.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		4D65F9A3554D6C3A81AC7D81 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				C33C57A67E15F2B8B20572D5 /* RootView.swift */,
+				31B25CC46364433B9CA52535 /* Auth */,
+				3AB585CBE961265322881C5E /* Components */,
+				A898ED04BD2C3EF7EFBB588C /* Home */,
+				ECB43C33E8693628F32F1E1D /* Library */,
+				95836111C47CE2466BFD29A8 /* Loved */,
+				EBFC3EA1F69F1186EFE3A5D5 /* Player */,
+				DB7E32811CDB11F43B658146 /* Playlists */,
+				7A357C03EB5D24E12083BA8E /* Settings */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		5B111BF98D6A7332185FA3C8 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				169E1C65F94DECCD5C2667AA /* Secrets.xcconfig */,
+			);
+			path = Config;
+			sourceTree = "<group>";
+		};
+		7A357C03EB5D24E12083BA8E /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				272938A95B71DD8D77FCB49D /* SettingsView.swift */,
+			);
+			path = Settings;
+			sourceTree = "<group>";
+		};
+		91C65088ECBCCE183AD7FF8D = {
+			isa = PBXGroup;
+			children = (
+				5B111BF98D6A7332185FA3C8 /* Config */,
+				26390CB0ED6656DB52857875 /* Shared */,
+				F7A2BE997880F87D6BF9FE40 /* VelarMacApp */,
+				CB097CA9E35DAED132146435 /* VelarMacWidgetExtension */,
+				16692773F98BFAE37478CCA6 /* Frameworks */,
+				BB0F12F268B54CDB5BD928C2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		95836111C47CE2466BFD29A8 /* Loved */ = {
+			isa = PBXGroup;
+			children = (
+				638E53D2318929D6163C8BDA /* LovedView.swift */,
+			);
+			path = Loved;
+			sourceTree = "<group>";
+		};
+		A898ED04BD2C3EF7EFBB588C /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				D003AF896A4D43F66517F741 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		BA5F2687BC81294FF42473B2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7E44FD7B426A80F607EA5B9 /* AppConfig.swift */,
+				B8FD4461CA373EC32E8FF306 /* ArtworkColorExtractor.swift */,
+				87D58638A23ECA88053C9424 /* AudioPlayerManager.swift */,
+				6FBD1FD7969B0D41E6D9EDD9 /* AuthService.swift */,
+				8D179F252EA8E7120BD2D782 /* CatalogService.swift */,
+				3190D255C6E93BDC104285A4 /* KeychainStore.swift */,
+				74688125F79633772AC39A82 /* LyricsService.swift */,
+				D993271BB0FB8ECFF3B22002 /* OfflineManager.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		BB0F12F268B54CDB5BD928C2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C0D9B143161C787DB439AC03 /* Velar.app */,
+				419316F2D2F6B08E6EF4DB29 /* VelarMacWidgetExtension.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		CB097CA9E35DAED132146435 /* VelarMacWidgetExtension */ = {
+			isa = PBXGroup;
+			children = (
+				65FC8C6C5AC56F3777E9E16D /* Info.plist */,
+				53C00200D92E20E0585620F3 /* VelarMacNowPlayingWidget.swift */,
+				072BE6C0D0203A9AC7ED1DF0 /* VelarMacWidgetBundle.swift */,
+				DEF5C64F3D0882827B57357A /* VelarMacWidgetExtension.entitlements */,
+			);
+			path = VelarMacWidgetExtension;
+			sourceTree = "<group>";
+		};
+		DB7E32811CDB11F43B658146 /* Playlists */ = {
+			isa = PBXGroup;
+			children = (
+				9E44F48E0E8DB90B6C76801F /* PlaylistsView.swift */,
+			);
+			path = Playlists;
+			sourceTree = "<group>";
+		};
+		EBFC3EA1F69F1186EFE3A5D5 /* Player */ = {
+			isa = PBXGroup;
+			children = (
+				BD784BF08EAB32796846705B /* NowPlayingOverlayView.swift */,
+			);
+			path = Player;
+			sourceTree = "<group>";
+		};
+		ECB43C33E8693628F32F1E1D /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				5FB9E2A2AD973F1F16C15DFC /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
+		F7A2BE997880F87D6BF9FE40 /* VelarMacApp */ = {
+			isa = PBXGroup;
+			children = (
+				63D6CCE0010844463D2B10BA /* Assets.xcassets */,
+				74A681D32B9618C1949ECE75 /* Info.plist */,
+				B644DD63D4F4B6519F662EEF /* VelarMac.entitlements */,
+				7D6C5629B2E32A6413B49403 /* VelarMacApp.swift */,
+				BA5F2687BC81294FF42473B2 /* Services */,
+				4D65F9A3554D6C3A81AC7D81 /* Views */,
+			);
+			path = VelarMacApp;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		07BD55F554A5BF6E62FC1439 /* VelarMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FC7C2A7613A6589F036CF4CB /* Build configuration list for PBXNativeTarget "VelarMac" */;
+			buildPhases = (
+				E017C4ABEB0D0AE5DC914F55 /* Sources */,
+				BBB0D64330BDDA4097C0D7A5 /* Resources */,
+				3A904980CCB60F3821FC8D49 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CED20EDF868B6D809124F9EA /* PBXTargetDependency */,
+			);
+			name = VelarMac;
+			packageProductDependencies = (
+			);
+			productName = VelarMac;
+			productReference = C0D9B143161C787DB439AC03 /* Velar.app */;
+			productType = "com.apple.product-type.application";
+		};
+		90D8F4AAF084DC3DFDE8BFFD /* VelarMacWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0521A2FBD06F091926DE4025 /* Build configuration list for PBXNativeTarget "VelarMacWidgetExtension" */;
+			buildPhases = (
+				FC7AC7F35F0F521A6CF1AFFD /* Sources */,
+				0C6B3405A9A803CC6A83371F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = VelarMacWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = VelarMacWidgetExtension;
+			productReference = 419316F2D2F6B08E6EF4DB29 /* VelarMacWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6FFDEED5248E8AD901F3E881 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2660;
+				TargetAttributes = {
+					07BD55F554A5BF6E62FC1439 = {
+						DevelopmentTeam = 2R3C34HV7Q;
+					};
+					90D8F4AAF084DC3DFDE8BFFD = {
+						DevelopmentTeam = 2R3C34HV7Q;
+					};
+				};
+			};
+			buildConfigurationList = A566D267BD94637E34D13ABC /* Build configuration list for PBXProject "VelarMac" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 91C65088ECBCCE183AD7FF8D;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = BB0F12F268B54CDB5BD928C2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				07BD55F554A5BF6E62FC1439 /* VelarMac */,
+				90D8F4AAF084DC3DFDE8BFFD /* VelarMacWidgetExtension */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		BBB0D64330BDDA4097C0D7A5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C31082A4F52158C59A28F53B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		E017C4ABEB0D0AE5DC914F55 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E4AC93B9EBAFB98FD93144E8 /* AppConfig.swift in Sources */,
+				A985E0A46B08FED7CB8444AD /* ArtworkColorExtractor.swift in Sources */,
+				C35DE3A9634FB09BDD2DDF0C /* AudioPlayerManager.swift in Sources */,
+				1F44C3B3592BCF2F74B21601 /* AuthService.swift in Sources */,
+				B369074062DDE8673B1CAF69 /* AuthView.swift in Sources */,
+				DE87BC3938D4A93DCF73DCBE /* CatalogService.swift in Sources */,
+				DED7ACC5BBBA26979B5D4A49 /* CoverImageView.swift in Sources */,
+				B70FB324BFB18CDC6383F696 /* HomeView.swift in Sources */,
+				6AFA9039317C9554B323954C /* KeychainStore.swift in Sources */,
+				B79ED67E056FEC2F6314F5F4 /* LibraryView.swift in Sources */,
+				CF06812C4C1D1B6CFC851B9A /* LovedView.swift in Sources */,
+				A62EB0CFD1EDD116014FAA48 /* LyricsService.swift in Sources */,
+				FF0727C7AF8356354CAF0ABB /* MacPlayerBar.swift in Sources */,
+				101E0DF68A514A2AC2CBFD98 /* MenuBarPlayerView.swift in Sources */,
+				2338A88F3CCFD85DCB48094F /* Models.swift in Sources */,
+				632EE7B6BC31A4A5F420D1AC /* NowPlayingOverlayView.swift in Sources */,
+				B8FBC344A456171F4468CE6B /* OfflineManager.swift in Sources */,
+				51D83D4038220BC2FDA51E98 /* PlaylistsView.swift in Sources */,
+				1F92FB0428B34865F856F4CE /* RootView.swift in Sources */,
+				D1F667F99ACA02F5D68D97C0 /* SettingsView.swift in Sources */,
+				4DC38EDBC45BAD785894A296 /* SongRowView.swift in Sources */,
+				9B652D26D69CFB385692D737 /* VelarMacApp.swift in Sources */,
+				8E9CD03894D2053CAFDA6138 /* VelarTheme.swift in Sources */,
+				7F0E35877834C027527A8372 /* WidgetPlaybackIntents.swift in Sources */,
+				235C878BB370653D3CC0AAFE /* WidgetSharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		FC7AC7F35F0F521A6CF1AFFD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6F010A9767B7E6C84ECB521A /* Models.swift in Sources */,
+				88886B77C746FFD2310F6B05 /* VelarMacNowPlayingWidget.swift in Sources */,
+				C1C41E17B2E3E253D6AB31A9 /* VelarMacWidgetBundle.swift in Sources */,
+				91541AFFC8BE30B9E1CBAF22 /* VelarTheme.swift in Sources */,
+				A5227CA9935FDE3900A53B48 /* WidgetPlaybackIntents.swift in Sources */,
+				BA6EF65A12461157CAA5F059 /* WidgetSharedStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CED20EDF868B6D809124F9EA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 90D8F4AAF084DC3DFDE8BFFD /* VelarMacWidgetExtension */;
+			targetProxy = 17729B2431FC4BF7AABEC794 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		09623B88C8347F8EF14E186A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VelarMacApp/VelarMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = VelarMacApp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.velar.music.mac;
+				PRODUCT_NAME = Velar;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		1563278B65CD22F4465D8738 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VelarMacWidgetExtension/VelarMacWidgetExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = VelarMacWidgetExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.velar.music.mac.widget;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		378AC61EC4BEB8295079B4BB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = VelarMacApp/VelarMac.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = VelarMacApp/Info.plist;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.music";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.velar.music.mac;
+				PRODUCT_NAME = Velar;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		4C17EA324B926CDCD760E2E7 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 169E1C65F94DECCD5C2667AA /* Secrets.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 2R3C34HV7Q;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Release;
+		};
+		B715F1606D37BDCB082822F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = VelarMacWidgetExtension/VelarMacWidgetExtension.entitlements;
+				COMBINE_HIDPI_IMAGES = YES;
+				DEAD_CODE_STRIPPING = YES;
+				INFOPLIST_FILE = VelarMacWidgetExtension/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.velar.music.mac.widget;
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = macosx;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		C14CAD4A295540DB46379736 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 169E1C65F94DECCD5C2667AA /* Secrets.xcconfig */;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = 2R3C34HV7Q;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0521A2FBD06F091926DE4025 /* Build configuration list for PBXNativeTarget "VelarMacWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B715F1606D37BDCB082822F1 /* Debug */,
+				1563278B65CD22F4465D8738 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A566D267BD94637E34D13ABC /* Build configuration list for PBXProject "VelarMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				C14CAD4A295540DB46379736 /* Debug */,
+				4C17EA324B926CDCD760E2E7 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FC7C2A7613A6589F036CF4CB /* Build configuration list for PBXNativeTarget "VelarMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				09623B88C8347F8EF14E186A /* Debug */,
+				378AC61EC4BEB8295079B4BB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 6FFDEED5248E8AD901F3E881 /* Project object */;
+}
